@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19320e0c788cc5d478fb462971c19af1, type: 3}
+  m_Name: Yarn Ball
+  m_EditorClassIdentifier: Assembly-CSharp::PowerupData
+  powerupName: Yarn Ball
+  description: TBD
+  icon: {fileID: -630575523452681867, guid: c74f4ad51723deb488b82ac0e22f01b0, type: 3}
+  prefab: {fileID: 6128893601290075062, guid: 3e4e01cd7a4a98e49a71f10029c11178, type: 3}

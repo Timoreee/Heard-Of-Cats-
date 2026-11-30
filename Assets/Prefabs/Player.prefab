@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 3551995319601070609}
   - component: {fileID: 357783496625747855}
   - component: {fileID: 2754860331928066236}
-  - component: {fileID: 9149524797853226892}
   - component: {fileID: 3474694942302195936}
   - component: {fileID: 6425557872543666505}
   - component: {fileID: 4046314940211458507}
@@ -119,33 +118,6 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!54 &9149524797853226892
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5088176517241355962}
-  serializedVersion: 5
-  m_Mass: 10
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 80
-  m_CollisionDetection: 0
 --- !u!114 &3474694942302195936
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -158,18 +130,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb3dccb5acd85c843a78a81f3c463ee9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  _speed: 10
-  _cameraTransform: {fileID: 0}
-  _jumpSpeed: 20
-  _baseGravity: 2
-  _fallingGravity: 1
-  _earlyJumpGravity: 2
-  _sprintSpeed: 20
   _playerGroundPosition: {fileID: 8320937881500412391}
+  _cameraTransform: {fileID: 0}
+  _speed: 10
+  _sprintSpeed: 20
+  _sprintRecharge: 1
+  _sprintDuration: 10
+  _acceleration: 60
+  _deceleration: 80
   _groundDistance: 0.2
   _groundLayer:
     serializedVersion: 2
     m_Bits: 64
+  _jumpSpeed: 20
+  _baseGravity: 2
+  _earlyJumpGravity: 2
+  _fallingGravity: 1
   _fallSpeedCap: 25
   _dashSpeed: 30
   _dashLength: 0.2
