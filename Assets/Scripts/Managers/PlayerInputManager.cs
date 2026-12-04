@@ -44,7 +44,7 @@ public class PlayerInputManager : MonoBehaviour
     private void OnAttack(InputValue value) => FireIfPressed(value, OnAttackPressed);
     private void OnMeow(InputValue value) => FireIfPressed(value, OnMeowPressed);
     private void OnHiss(InputValue value) => FireIfPressed(value, OnHissPressed);
-    private void OnSat(InputValue value) => FireIfPressed(value, OnSitPressed);
+    private void OnSit(InputValue value) => FireIfPressed(value, OnSitPressed);
     private void OnInventoryNext(InputValue value) => FireIfPressed(value, OnInventoryNextPressed);
     private void OnInventoryPrevious(InputValue value) => FireIfPressed(value, OnInventoryPreviousPressed);
     private void OnDrop(InputValue value) => FireIfPressed(value, OnDropPressed);

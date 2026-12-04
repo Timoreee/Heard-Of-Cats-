@@ -12,6 +12,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float _speed = 10f;
     [SerializeField] private float _acceleration = 60f;
     [SerializeField] private float _deceleration = 80f;
+    [SerializeField] private float _turnSpeed = 720f;
 
     [Header("Sprinting")]
     [SerializeField] private float _sprintSpeed = 15f;
@@ -98,7 +99,7 @@ public class PlayerMovement : MonoBehaviour
         _isGrounded = Physics.CheckSphere(_playerGroundPosition.position, _groundDistance, _groundLayer);
 
         UpdateSprint();
-        if (!IsSitting) FaceCameraDirection();
+        if (!IsSitting) FaceMoveDirection();
         ApplyMovement();
         ApplyJump();
         ApplyExtraGravity();
@@ -120,7 +121,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void UpdateSprint()
     {
-        _isSprinting = _isGrounded && _input.IsSprintHeld && HasMoveInput && _sprintTimeLeft > 0f;
+        bool wantsSprint = _input.IsSprintHeld && HasMoveInput && _sprintTimeLeft > 0f;
+        _isSprinting = wantsSprint && (_isGrounded || _isSprinting);
 
         if (_isSprinting)
         {
@@ -132,10 +134,11 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    private void FaceCameraDirection()
+    private void FaceMoveDirection()
     {
-        Quaternion rotation = Quaternion.Euler(0f, _cameraTransform.eulerAngles.y, 0f);
-        _rb.MoveRotation(rotation);
+        if (!HasMoveInput) return;
+        Quaternion target = Quaternion.LookRotation(_moveDirection);
+        _rb.MoveRotation(Quaternion.RotateTowards(_rb.rotation, target, _turnSpeed * Time.fixedDeltaTime));
     }
 
 
@@ -201,14 +204,15 @@ public class PlayerMovement : MonoBehaviour
     {
         _canDash = false;
         _isDashing = true;
+        _rb.useGravity = false;
 
         Vector3 direction = HasMoveInput ? _moveDirection.normalized : transform.forward;
         _rb.linearVelocity = direction * _dashSpeed;
         yield return new WaitForSeconds(_dashLength);
 
+        _rb.useGravity = true;
         _isDashing = false;
         yield return new WaitForSeconds(_dashCooldown);
-
         _canDash = true;
     }
     

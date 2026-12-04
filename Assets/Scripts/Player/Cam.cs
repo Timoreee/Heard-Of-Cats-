@@ -31,6 +31,12 @@ public class Cam : MonoBehaviour
     private Vector3 _currentRotation;
     private Vector3 _rotationVelocity;
 
+    private void Start()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+
 
     private void LateUpdate()
     {
