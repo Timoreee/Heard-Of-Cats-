@@ -194202,7 +194202,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b40019819d6084a4b86c4d4dcf21df3d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameTimer
-  _startTime: 120
 --- !u!4 &1418800110
 Transform:
   m_ObjectHideFlags: 0
@@ -291348,7 +291347,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 2:00
+  m_text: '0
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: aa522bdd9dfbb394abba1be33cbcada9, type: 2}
   m_sharedMaterial: {fileID: 2890765178232102490, guid: aa522bdd9dfbb394abba1be33cbcada9, type: 2}
@@ -291465,8 +291466,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TimerUI
   _timerText: {fileID: 5560821896137396622}
   _normalColor: {r: 0, g: 0, b: 0, a: 1}
-  _lowTimeColor: {r: 1, g: 0, b: 0, a: 1}
-  _lowTimeWarning: 5
+  _overTimeColor: {r: 1, g: 0, b: 0, a: 1}
+  _overTimeLimit: 120
 --- !u!1 &6152104050355812969
 GameObject:
   m_ObjectHideFlags: 0
@@ -291553,7 +291554,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 791.75, y: -40}
+  m_AnchoredPosition: {x: 601.75, y: -40}
   m_SizeDelta: {x: 300, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6611000499745978012
