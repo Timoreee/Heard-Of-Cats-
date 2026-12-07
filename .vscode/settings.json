@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Ever Heard of Cats Testing Range.slnx"
+    "dotnet.defaultSolution": "Heard-Of-Cats-.slnx"
 }
