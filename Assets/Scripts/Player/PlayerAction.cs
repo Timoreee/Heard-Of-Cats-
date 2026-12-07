@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine.Serialization;
 using UnityEngine;
 
@@ -5,9 +6,10 @@ public class PlayerAction : MonoBehaviour
 {
     private static readonly int AttackTrigger = Animator.StringToHash("Attack");
     private static readonly int SittingBool = Animator.StringToHash("PlayerSitting");
+    private readonly HashSet<Rigidbody> _hitThisSwing = new();
 
     [Header("References")]
-    [SerializeField] private PlayerInputManager _inputManager;
+    [SerializeField] private PlayerManager _inputManager;
     [SerializeField] private Animator _animator;
 
     [Header("Pick Up and Drop")]
@@ -32,7 +34,7 @@ public class PlayerAction : MonoBehaviour
     public bool PlayerSitting {get; private set;}
     private void Awake()
     {
-        if (_inputManager == null) _inputManager = GetComponent<PlayerInputManager>();
+        if (_inputManager == null) _inputManager = GetComponent<PlayerManager>();
     }
 
     private void OnEnable()
@@ -140,27 +142,29 @@ public class PlayerAction : MonoBehaviour
     // ---------- Attack ----------
 
     private void Attack()
+{
+    if (Time.time < _nextAttackTime) return;
+    _nextAttackTime = Time.time + _attackCooldown;
+
+    if (_animator != null) _animator.SetTrigger(AttackTrigger);
+    if (_attackPoint == null) return;
+
+    _hitThisSwing.Clear();
+    int hitCount = Physics.OverlapSphereNonAlloc(_attackPoint.position, _attackRadius, _hitBuffer, _attackHitLayer);
+
+    for (int i = 0; i < hitCount; i++)
     {
-        if (Time.time < _nextAttackTime) return;
-        _nextAttackTime = Time.time + _attackCooldown;
+        Rigidbody target = _hitBuffer[i].attachedRigidbody;
+        if (target == null || target.isKinematic) continue;
+        if (target.transform.IsChildOf(transform)) continue;
+        if (!_hitThisSwing.Add(target)) continue;
+        Vector3 direction = target.position - transform.position;
+        direction.y = 0f;
+        direction = direction.normalized + Vector3.up * _knockbackLift;
 
-        if (_animator != null) _animator.SetTrigger(AttackTrigger);
-
-        int hitCount = Physics.OverlapSphereNonAlloc(_attackPoint.position, _attackRadius, _hitBuffer, _attackHitLayer);
-
-        for (int i = 0; i < hitCount; i++)
-        {
-            Rigidbody target = _hitBuffer[i].attachedRigidbody;
-            if (target == null || target.isKinematic) continue;
-            if (target.transform.root == transform) continue;
-
-            Vector3 direction = target.position - transform.position;
-            direction.y = 0f;
-            direction = direction.normalized + Vector3.up * _knockbackLift;
-
-            target.AddForce(direction.normalized * _knockbackForce, ForceMode.Impulse);
-        }
+        target.AddForce(direction.normalized * _knockbackForce, ForceMode.Impulse);
     }
+}
 
     // ---------- Sitting ----------
 

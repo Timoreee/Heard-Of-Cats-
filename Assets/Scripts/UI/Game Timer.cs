@@ -5,12 +5,8 @@ public class GameTimer : MonoBehaviour
 {
     public static GameTimer Instance {get; private set;}
 
-    [SerializeField] private float _startTime = 120f;
-
-    public float TimeRemaining {get; private set;}
+    public float TimeElapsed {get; private set;}
     public bool IsRunning {get; private set;}
-
-    public event Action OnTimerFinished;
 
     private void Awake()
     {
@@ -23,22 +19,31 @@ public class GameTimer : MonoBehaviour
 
     }
 
+    private void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
+    }
+
     private void Start()
     {
-        TimeRemaining = _startTime;
-        IsRunning = true;
+        StartTimer();
     }
 
     private void Update()
     {
         if (!IsRunning) return;
-
-        TimeRemaining -= Time.deltaTime;
-        if (TimeRemaining > 0f) return;
-
-        TimeRemaining = 0f;
-        IsRunning = false;
-        OnTimerFinished?.Invoke();
+        TimeElapsed += Time.deltaTime;
     }
+
+    // Starts counting again from 0.
+    public void StartTimer()
+    {
+        TimeElapsed = 0f;
+        IsRunning = true;
+    }
+
+    public void StopTimer() => IsRunning = false;
+
+    public void ResumeTimer() => IsRunning = true;
 
 }

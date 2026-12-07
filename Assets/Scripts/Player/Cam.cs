@@ -7,7 +7,7 @@ public class Cam : MonoBehaviour
 
     [Header("References")]
     [SerializeField, FormerlySerializedAs("player")] private Transform _player;
-    [SerializeField] private PlayerInputManager _inputManager;
+    [SerializeField] private PlayerManager _inputManager;
 
     [Header("Position")]
     [SerializeField] private float _cameraHeight = 1.5f;

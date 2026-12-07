@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(PlayerInput))]
-public class PlayerInputManager : MonoBehaviour
+public class PlayerManager : MonoBehaviour
 {
     //Properties
     public Vector2 MovementInput {get; private set;}

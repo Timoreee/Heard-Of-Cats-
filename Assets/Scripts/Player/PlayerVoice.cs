@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[RequireComponent(typeof(AudioSource), typeof(PlayerInputManager))]
+[RequireComponent(typeof(AudioSource), typeof(PlayerManager))]
 public class PlayerVoice : MonoBehaviour
 {
     [Header("Meow")]
@@ -16,14 +16,14 @@ public class PlayerVoice : MonoBehaviour
     [SerializeField] private float _hissCooldown = 0.5f;
 
     private AudioSource _audioSource;
-    private PlayerInputManager _input;
+    private PlayerManager _input;
     private float _nextMeowTime;
     private float _nextHissTime;
 
     private void Awake()
     {
         _audioSource = GetComponent<AudioSource>();
-        _input = GetComponent<PlayerInputManager>();
+        _input = GetComponent<PlayerManager>();
     }
 
     private void OnEnable()

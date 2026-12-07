@@ -18,7 +18,7 @@
                 },
                 {
                     "name": "Jump",
-                    "type": "Button",
+                    "type": "PassThrough",
                     "id": "9c47f08c-1647-4589-aa3c-d181dc5e737b",
                     "expectedControlType": "",
                     "processors": "",
