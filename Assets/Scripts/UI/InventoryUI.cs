@@ -20,7 +20,7 @@ public class InventoryUI : MonoBehaviour
         if (PowerupManager.Instance != null) PowerupManager.Instance.OnInventoryChanged -= UpdateUI;
     }
 
-        private void UpdateUI()
+    private void UpdateUI()
     {
         PowerupManager manager = PowerupManager.Instance;
         if (manager == null) return;

@@ -6,9 +6,13 @@ using UnityEngine.InputSystem;
 public class PlayerManager : MonoBehaviour
 {
     //Properties
-    public Vector2 MovementInput {get; private set;}
-    public Vector2 LookInput {get; private set;}
-    public bool IsSprintHeld {get; private set;}
+    private Vector2 _movementInput;
+    private Vector2 _lookInput;
+    private bool _sprintHeld;
+
+    public Vector2 MovementInput => PauseMenu.IsPaused ? Vector2.zero : _movementInput;
+    public Vector2 LookInput => PauseMenu.IsPaused ? Vector2.zero : _lookInput;
+    public bool IsSprintHeld => !PauseMenu.IsPaused && _sprintHeld;
 
     //Jump and Dash actions
     public event Action OnJumpPressed;
@@ -24,19 +28,32 @@ public class PlayerManager : MonoBehaviour
     public event Action OnInventoryNextPressed;
     public event Action OnInventoryPreviousPressed;
     public event Action OnDropPressed;
+    //Menu 
+    public event Action OnPausePressed;
 
 
     private void Start()
     {
         GetComponent<PlayerInput>().actions.FindActionMap("Player Interactions", true).Enable();
     }
-    private void OnMove(InputValue value) => MovementInput = value.Get<Vector2>();
-    private void OnLook(InputValue value) => LookInput = value.Get<Vector2>();
-    private void OnSprint(InputValue value) => IsSprintHeld = value.isPressed;
+    private void OnMove(InputValue value) => _movementInput = value.Get<Vector2>();
+    private void OnLook(InputValue value) => _lookInput = value.Get<Vector2>();
+    private void OnSprint(InputValue value) => _sprintHeld = value.isPressed;
     private void OnJump(InputValue value)
     {
-        if (value.isPressed) OnJumpPressed?.Invoke();
-        else OnJumpReleased?.Invoke();
+        if (value.isPressed)
+        {
+            if (!PauseMenu.IsPaused) OnJumpPressed?.Invoke();
+        }
+        else
+        {
+            OnJumpReleased?.Invoke();
+        }
+    }
+
+    private void OnPause(InputValue value)
+    {
+        if (value.isPressed) OnPausePressed?.Invoke();
     }
 
     private void OnDash(InputValue value) => FireIfPressed(value, OnDashPressed);
@@ -49,8 +66,10 @@ public class PlayerManager : MonoBehaviour
     private void OnInventoryPrevious(InputValue value) => FireIfPressed(value, OnInventoryPreviousPressed);
     private void OnDrop(InputValue value) => FireIfPressed(value, OnDropPressed);
 
+    // Button presses are ignored while paused, so the cat can't meow, jump, attack, etc.
     private static void FireIfPressed(InputValue value, Action buttonEvent)
     {
+        if (PauseMenu.IsPaused) return;
         if (value.isPressed) buttonEvent?.Invoke();
     }
 }

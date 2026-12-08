@@ -19,6 +19,6 @@ public class ScoreUI : MonoBehaviour
 
     private void UpdateScore(int newScore)
     {
-        _scoreText.text = $"Score {newScore}";
+        _scoreText.text = $"Score: {newScore}";
     }
 }

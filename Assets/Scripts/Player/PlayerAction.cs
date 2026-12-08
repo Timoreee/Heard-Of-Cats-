@@ -10,6 +10,7 @@ public class PlayerAction : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private PlayerManager _inputManager;
+    [SerializeField] private PlayerMovement _movement;
     [SerializeField] private Animator _animator;
 
     [Header("Pick Up and Drop")]
@@ -35,6 +36,7 @@ public class PlayerAction : MonoBehaviour
     private void Awake()
     {
         if (_inputManager == null) _inputManager = GetComponent<PlayerManager>();
+        if (_movement == null) _movement = GetComponent<PlayerMovement>();
     }
 
     private void OnEnable()
@@ -132,7 +134,8 @@ public class PlayerAction : MonoBehaviour
 
         inventory.RemoveSelectedPowerup();
 
-        GameObject dropped = Instantiate(selected.prefab, _dropPoint.position, _dropPoint.rotation);
+        Transform point = _dropPoint != null ? _dropPoint : transform;
+        GameObject dropped = Instantiate(selected.prefab, point.position, point.rotation);
         if (dropped.TryGetComponent(out Rigidbody rb))
         {
             rb.linearVelocity = transform.forward * _throwForce;
@@ -142,34 +145,38 @@ public class PlayerAction : MonoBehaviour
     // ---------- Attack ----------
 
     private void Attack()
-{
-    if (Time.time < _nextAttackTime) return;
-    _nextAttackTime = Time.time + _attackCooldown;
-
-    if (_animator != null) _animator.SetTrigger(AttackTrigger);
-    if (_attackPoint == null) return;
-
-    _hitThisSwing.Clear();
-    int hitCount = Physics.OverlapSphereNonAlloc(_attackPoint.position, _attackRadius, _hitBuffer, _attackHitLayer);
-
-    for (int i = 0; i < hitCount; i++)
     {
-        Rigidbody target = _hitBuffer[i].attachedRigidbody;
-        if (target == null || target.isKinematic) continue;
-        if (target.transform.IsChildOf(transform)) continue;
-        if (!_hitThisSwing.Add(target)) continue;
-        Vector3 direction = target.position - transform.position;
-        direction.y = 0f;
-        direction = direction.normalized + Vector3.up * _knockbackLift;
+        if (Time.time < _nextAttackTime) return;
+        _nextAttackTime = Time.time + _attackCooldown;
 
-        target.AddForce(direction.normalized * _knockbackForce, ForceMode.Impulse);
+        if (_animator != null) _animator.SetTrigger(AttackTrigger);
+        if (_attackPoint == null) return;
+
+        _hitThisSwing.Clear();
+        int hitCount = Physics.OverlapSphereNonAlloc(_attackPoint.position, _attackRadius, _hitBuffer, _attackHitLayer);
+
+        for (int i = 0; i < hitCount; i++)
+        {
+            Rigidbody target = _hitBuffer[i].attachedRigidbody;
+            if (target == null || target.isKinematic) continue;
+            if (target.transform.IsChildOf(transform)) continue;
+            if (!_hitThisSwing.Add(target)) continue;   // already hit this swing (object has several colliders)
+
+            Vector3 direction = target.position - transform.position;
+            direction.y = 0f;
+            direction = direction.normalized + Vector3.up * _knockbackLift;
+
+            target.AddForce(direction.normalized * _knockbackForce, ForceMode.Impulse);
+        }
     }
-}
 
     // ---------- Sitting ----------
 
     private void ToggleSit()
     {
+        // Only sit down while standing on the ground (not mid-air or sliding).
+        if (!PlayerSitting && _movement != null && !_movement.IsGrounded) return;
+
         PlayerSitting = !PlayerSitting;
         if (_animator != null) _animator.SetBool(SittingBool, PlayerSitting);
     }
